@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>કમ્પ્યુટર પરિચય — ઇન્ટરેક્ટિવ MCQ ક્લાસરૂમ (55 પ્રશ્નો)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #0b1120;
+      --bg-panel: #111827;
+      --bg-card: #162033;
+      --border-subtle: rgba(148, 163, 184, 0.18);
+      --accent: #38bdf8;
+      --accent-green: #22c55e;
+    }
+
+    body {
+      font-family: 'Noto Sans Gujarati', 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 15% 10%, #172554 0%, #0b1120 45%, #060a14 100%);
+      color: #f1f5f9;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .glass-panel {
+      background: rgba(17, 24, 39, 0.82);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .chapter-scroll::-webkit-scrollbar {
+      height: 6px;
+    }
+    .chapter-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 999px;
+    }
+
+    /* Custom SVG Animations (activated when .anim-active is on parent) */
+    @keyframes cursorJump {
+      0%, 100% { transform: translateX(0px); }
+      45% { transform: translateX(132px); }
+      75% { transform: translateX(132px); }
+    }
+    .anim-active .svg-tab-cursor {
+      animation: cursorJump 2.2s ease-in-out infinite;
+    }
+
+    @keyframes ramFade {
+      0%, 20% { opacity: 1; transform: scale(1); }
+      55%, 80% { opacity: 0.12; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .anim-active .svg-ram-data {
+      animation: ramFade 3s ease-in-out infinite;
+    }
+
+    @keyframes enterPulse {
+      0%, 100% { transform: translateY(0px); }
+      40% { transform: translateY(6px); }
+    }
+    .anim-active .svg-enter-key {
+      animation: enterPulse 1.4s ease-in-out infinite;
+    }
+
+    @keyframes scanBeam {
+      0%, 100% { transform: translateY(0px); opacity: 0.85; }
+      50% { transform: translateY(58px); opacity: 1; }
+    }
+    .anim-active .svg-scan-beam {
+      animation: scanBeam 2.1s ease-in-out infinite;
+    }
+
+    @keyframes spinGear {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .anim-active .svg-gear-cw {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: spinGear 4s linear infinite;
+    }
+    .anim-active .svg-gear-ccw {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: spinGear 5.5s linear infinite reverse;
+    }
+
+    @keyframes radarSweep {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .anim-active .svg-radar-sweep {
+      transform-origin: 90px 58px;
+      animation: radarSweep 3.2s linear infinite;
+    }
+
+    @keyframes floatBit {
+      0%, 100% { transform: translateY(0px); opacity: 0.65; }
+      50% { transform: translateY(-7px); opacity: 1; }
+    }
+    .anim-active .svg-bit-1 { animation: floatBit 1.4s ease-in-out infinite; }
+    .anim-active .svg-bit-2 { animation: floatBit 1.4s ease-in-out 0.35s infinite; }
+    .anim-active .svg-bit-3 { animation: floatBit 1.4s ease-in-out 0.7s infinite; }
+
+    @keyframes blinkPrompt {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .anim-active .svg-cli-cursor {
+      animation: blinkPrompt 1s step-end infinite;
+    }
+
+    @keyframes packetFlow {
+      0% { stroke-dashoffset: 60; }
+      100% { stroke-dashoffset: 0; }
+    }
+    .anim-active .svg-packet-line {
+      stroke-dasharray: 8 6;
+      animation: packetFlow 1.2s linear infinite;
+    }
+
+    @keyframes shieldPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(34,197,94,0)); }
+      50% { transform: scale(1.05); filter: drop-shadow(0 0 12px rgba(34,197,94,0.55)); }
+    }
+    .anim-active .svg-shield {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: shieldPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes lockShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-4px); }
+      40% { transform: translateX(4px); }
+      60% { transform: translateX(-3px); }
+      80% { transform: translateX(3px); }
+    }
+    .anim-active .svg-lock {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: lockShake 1.5s ease-in-out infinite;
+    }
+
+    @keyframes slideCycle {
+      0%, 28% { opacity: 1; transform: translateX(0); }
+      33%, 95% { opacity: 0.25; transform: translateX(10px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    .anim-active .svg-slide-next {
+      animation: slideCycle 3.2s ease-in-out infinite;
+    }
+
+    @keyframes scanBar {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(148px); }
+    }
+    .anim-active .svg-antivirus-bar {
+      animation: scanBar 2.2s ease-in-out infinite;
+    }
+
+    /* Unique per-question animation keyframes */
+    @keyframes q6Assemble {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(6px, -4px); }
+    }
+    .anim-active .q6-block-a { animation: q6Assemble 2.2s ease-in-out infinite; }
+    .anim-active .q6-block-b { animation: q6Assemble 2.2s ease-in-out 0.3s infinite reverse; }
+
+    @keyframes q7StepArrow {
+      0% { transform: translateX(0); opacity: 0.4; }
+      50% { transform: translateX(14px); opacity: 1; }
+      100% { transform: translateX(0); opacity: 0.4; }
+    }
+    .anim-active .q7-arrow { animation: q7StepArrow 1.5s ease-in-out infinite; }
+
+    @keyframes q13Wave {
+      0%, 100% { transform: scale(0.92); opacity: 0.45; }
+      50% { transform: scale(1.14); opacity: 1; }
+    }
+    .anim-active .q13-wave { transform-origin: 72px 48px; animation: q13Wave 1.8s ease-in-out infinite; }
+
+    @keyframes q14Boundary {
+      0%, 100% { stroke-dashoffset: 0; }
+      50% { stroke-dashoffset: 24; }
+    }
+    .anim-active .q14-wall { stroke-dasharray: 6 4; animation: q14Boundary 1.4s linear infinite; }
+
+    @keyframes q15DiscSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .anim-active .q15-disc { transform-origin: 140px 48px; animation: q15DiscSpin 5s linear infinite; }
+
+    @keyframes q16Orbit {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .anim-active .q16-ring { transform-origin: 140px 48px; animation: q16Orbit 4.5s linear infinite; }
+
+    @keyframes q17RowHighlight {
+      0%, 100% { opacity: 0.25; }
+      50% { opacity: 0.9; }
+    }
+    .anim-active .q17-row { animation: q17RowHighlight 1.8s ease-in-out infinite; }
+
+    @keyframes q18DockBounce {
+      0%, 100% { transform: translateY(0); }
+      45% { transform: translateY(-9px); }
+    }
+    .anim-active .q18-icon { animation: q18DockBounce 1.6s ease-in-out infinite; }
+
+    @keyframes q19CopyFly {
+      0% { transform: translateX(0); opacity: 1; }
+      70% { transform: translateX(116px); opacity: 1; }
+      100% { transform: translateX(116px); opacity: 0.35; }
+    }
+    .anim-active .q19-copy { animation: q19CopyFly 2.4s ease-in-out infinite; }
+
+    @keyframes q20BadgeGlow {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    .anim-active .q20-badge { transform-origin: 140px 48px; animation: q20BadgeGlow 1.9s ease-in-out infinite; }
+
+    @keyframes q21TypeLine {
+      0% { width: 0; }
+      70%, 100% { width: 132px; }
+    }
+    .anim-active .q21-caret { animation: cursorJump 2.6s steps(1) infinite; }
+
+    @keyframes q22BrushSweep {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(56px, -10px) rotate(14deg); }
+    }
+    .anim-active .q22-brush { transform-origin: 96px 56px; animation: q22BrushSweep 2.2s ease-in-out infinite; }
+
+    @keyframes q23CropTrim {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(0.84); }
+    }
+    .anim-active .q23-frame { transform-origin: 140px 48px; animation: q23CropTrim 2.2s ease-in-out infinite; }
+
+    @keyframes q24ScaleBox {
+      0%, 100% { transform: scale(0.75); }
+      50% { transform: scale(1.14); }
+    }
+    .anim-active .q24-box { transform-origin: 140px 48px; animation: q24ScaleBox 2.3s ease-in-out infinite; }
+
+    @keyframes q25ModeTick {
+      0%, 100% { fill: #334155; }
+      33% { fill: #22c55e; }
+      66% { fill: #38bdf8; }
+    }
+    .anim-active .q25-pill { animation: q25ModeTick 2.4s ease-in-out infinite; }
+
+    @keyframes q26PageCurl {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    .anim-active .q26-doc { animation: q26PageCurl 2s ease-in-out infinite; }
+
+    @keyframes q27FormatPulse {
+      0%, 100% { stroke-width: 2.5; }
+      50% { stroke-width: 5.5; }
+    }
+    .anim-active .q27-bold { animation: q27FormatPulse 1.8s ease-in-out infinite; }
+
+    @keyframes q28CrossOut {
+      0%, 100% { stroke-dashoffset: 120; }
+      60%, 100% { stroke-dashoffset: 0; }
+    }
+    .anim-active .q28-strike { stroke-dasharray: 120; animation: q28CrossOut 2.2s ease-in-out infinite; }
+
+    @keyframes q29SaveAsSlide {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(46px); }
+    }
+    .anim-active .q29-file { animation: q29SaveAsSlide 2.2s ease-in-out infinite; }
+
+    @keyframes q30ThumbMove {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(42px); }
+    }
+    .anim-active .q30-thumb { animation: q30ThumbMove 2.3s ease-in-out infinite; }
+
+    @keyframes q31SelectGlow {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 0.9; }
+    }
+    .anim-active .q31-word-bg { animation: q31SelectGlow 1.6s ease-in-out infinite; }
+
+    @keyframes q32StepBack {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(-18px); }
+    }
+    .anim-active .q32-arrow { animation: q32StepBack 1.5s ease-in-out infinite; }
+
+    @keyframes q33FixSwap {
+      0%, 45% { opacity: 1; }
+      55%, 100% { opacity: 0; }
+    }
+    .anim-active .q33-typo { animation: q33FixSwap 2.6s ease-in-out infinite; }
+
+    @keyframes q34OrientFlip {
+      0%, 45% { transform: scale(1); }
+      55%, 100% { transform: scale(1.08); }
+    }
+    .anim-active .q34-land { transform-origin: 185px 48px; animation: q34OrientFlip 2.4s ease-in-out infinite; }
+
+    @keyframes q35CenterText {
+      0%, 100% { transform: translateX(-28px); }
+      50% { transform: translateX(0px); }
+    }
+    .anim-active .q35-line { animation: q35CenterText 2s ease-in-out infinite; }
+
+    @keyframes q36CellFlash {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.95; }
+    }
+    .anim-active .q36-cell { animation: q36CellFlash 1.5s ease-in-out infinite; }
+
+    @keyframes q37PrintSheet {
+      0% { transform: translateY(0); opacity: 0.4; }
+      60%, 100% { transform: translateY(22px); opacity: 1; }
+    }
+    .anim-active .q37-sheet { animation: q37PrintSheet 2.2s ease-in-out infinite; }
+
+    @keyframes q38TrayEject {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(26px); }
+    }
+    .anim-active .q38-paper { animation: q38TrayEject 2.1s ease-in-out infinite; }
+
+    @keyframes q39FanOut {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(18px, var(--dy, 0px)); }
+    }
+    .anim-active .q39-card-a { --dy: -16px; animation: q39FanOut 2.2s ease-in-out infinite; }
+    .anim-active .q39-card-b { --dy: 0px; animation: q39FanOut 2.2s ease-in-out infinite; }
+    .anim-active .q39-card-c { --dy: 16px; animation: q39FanOut 2.2s ease-in-out infinite; }
+
+    @keyframes q40GridFill {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 0.85; }
+    }
+    .anim-active .q40-col { animation: q40GridFill 2s ease-in-out infinite; }
+
+    @keyframes q41DeckShift {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(10px, -8px); }
+    }
+    .anim-active .q41-top { animation: q41DeckShift 2.1s ease-in-out infinite; }
+
+    @keyframes q42BarPing {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+    .anim-active .q42-titlebar { animation: q42BarPing 1.6s ease-in-out infinite; }
+
+    @keyframes q43BtnPress {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+    .anim-active .q43-btn { transform-origin: center; transform-box: fill-box; animation: q43BtnPress 1.5s ease-in-out infinite; }
+
+    @keyframes q44TimelineDot {
+      0% { cx: 48; }
+      100% { cx: 232; }
+    }
+    .anim-active .q44-playhead { animation: q44TimelineDot 2.4s linear infinite; }
+
+    @keyframes q45FullExpand {
+      0%, 100% { transform: scale(0.84); }
+      50% { transform: scale(1.06); }
+    }
+    .anim-active .q45-screen { transform-origin: 140px 48px; animation: q45FullExpand 2.3s ease-in-out infinite; }
+
+    @keyframes q46FolderLift {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    .anim-active .q46-lid { animation: q46FolderLift 1.8s ease-in-out infinite; }
+
+    @keyframes q47StarBounce {
+      0%, 100% { transform: scale(0.9) rotate(0deg); }
+      50% { transform: scale(1.2) rotate(18deg); }
+    }
+    .anim-active .q47-star { transform-origin: 196px 48px; animation: q47StarBounce 1.8s ease-in-out infinite; }
+
+    @keyframes q48EllipseDraw {
+      0% { stroke-dashoffset: 240; }
+      100% { stroke-dashoffset: 0; }
+    }
+    .anim-active .q48-oval { stroke-dasharray: 240; animation: q48EllipseDraw 2.4s ease-in-out infinite; }
+
+    @keyframes q49WaveText {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .anim-active .q49-art { animation: q49WaveText 1.9s ease-in-out infinite; }
+
+    @keyframes q50HandTick {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .anim-active .q50-hand { transform-origin: 140px 52px; animation: q50HandTick 2.5s linear infinite; }
+
+    @keyframes q51ShieldSweep {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+    .anim-active .q51-glow { animation: q51ShieldSweep 2s ease-in-out infinite; }
+
+    @keyframes q52RansomPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+    .anim-active .q52-note { transform-origin: 140px 48px; animation: q52RansomPulse 1.7s ease-in-out infinite; }
+
+    @keyframes q53SniffArc {
+      0% { stroke-dashoffset: 40; opacity: 0.3; }
+      50% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: -40; opacity: 0.3; }
+    }
+    .anim-active .q53-arc { stroke-dasharray: 12 6; animation: q53SniffArc 1.6s linear infinite; }
+
+    @keyframes q54VirusPulse {
+      0%, 100% { transform: scale(0.95); }
+      50% { transform: scale(1.1); }
+    }
+    .anim-active .q54-bug { transform-origin: 86px 48px; animation: q54VirusPulse 1.5s ease-in-out infinite; }
+
+    @keyframes q55SafeToggle {
+      0%, 45% { fill: #ef4444; }
+      55%, 100% { fill: #22c55e; }
+    }
+    .anim-active .q55-dot { animation: q55SafeToggle 2.8s ease-in-out infinite; }
+
+    .reveal-panel {
+      animation: panelFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes panelFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .progress-bar-fill {
+      transition: width 0.35s ease;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 glass-panel border-b border-slate-700/70">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-emerald-400 text-slate-950 font-extrabold flex items-center justify-center shadow-lg shadow-sky-500/20">
+            55
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">
+              કમ્પ્યુટર પરિચય — ઇન્ટરેક્ટિવ MCQ ક્લાસરૂમ
+            </h1>
+            <p class="text-xs text-slate-400">
+              પ્રકરણ 1 થી 11 • એનિમેટેડ SVG સમજૂતી અને Auto-Play Slide Mode
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative">
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="પ્રશ્ન શોધો (Search)..."
+              class="w-44 sm:w-60 rounded-xl bg-slate-900/90 border border-slate-700 px-3 py-2 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-400"
+            />
+          </div>
+
+          <button
+            id="viewModeBtn"
+            type="button"
+            class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 transition cursor-pointer"
+            title="Slide Mode vs All List"
+          >
+            મોડ: Slide
+          </button>
+
+          <button
+            id="autoPlayBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shadow-md shadow-emerald-500/20 cursor-pointer"
+          >
+            ▶ Auto-Play
+          </button>
+        </div>
+      </div>
+
+      <!-- Chapter Filter Strip -->
+      <div id="chapterFilters" class="chapter-scroll flex items-center gap-1.5 overflow-x-auto pb-1"></div>
+
+      <!-- Progress & Shortcuts Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+        <div class="flex items-center gap-2 flex-1 min-w-[200px]">
+          <span id="counterLabel" class="font-semibold text-slate-200 whitespace-nowrap">પ્રશ્ન 1 / 55</span>
+          <div class="h-2 flex-1 rounded-full bg-slate-800 overflow-hidden">
+            <div id="progressBar" class="progress-bar-fill h-full bg-gradient-to-r from-sky-400 to-emerald-400 w-[2%]"></div>
+          </div>
+        </div>
+        <div class="hidden md:flex items-center gap-3 text-[11px] text-slate-400">
+          <span><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-200">Space</kbd> જવાબ &amp; એનિમેશન</span>
+          <span><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-200">←</kbd> / <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-200">→</kbd> આગળ/પાછળ</span>
+          <span><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-200">A</kbd> Auto-Play</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-5xl mx-auto px-4 py-6">
+    <div id="workspace" class="space-y-6"></div>
+
+    <!-- Bottom Navigation (Slide Mode) -->
+    <div id="slideNav" class="mt-6 flex flex-wrap items-center justify-between gap-3 glass-panel rounded-2xl p-3.5">
+      <button
+        id="prevBtn"
+        type="button"
+        class="px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white disabled:opacity-40 transition cursor-pointer"
+      >
+        ← પાછળનો પ્રશ્ન
+      </button>
+
+      <div class="flex items-center gap-2">
+        <button
+          id="revealAllChapterBtn"
+          type="button"
+          class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-300 transition cursor-pointer"
+        >
+          બધા જવાબ બતાવો
+        </button>
+        <button
+          id="hideAllBtn"
+          type="button"
+          class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 transition cursor-pointer"
+        >
+          છુપાવો
+        </button>
+      </div>
+
+      <button
+        id="nextBtn"
+        type="button"
+        class="px-4 py-2.5 rounded-xl text-sm font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 disabled:opacity-40 transition cursor-pointer"
+      >
+        આગળનો પ્રશ્ન →
+      </button>
+    </div>
+  </main>
+
+  <script>
+    // Complete 55 MCQs from Chapters 1 to 11 with unique scene IDs (q1..q55) and Gujarati "કેવી રીતે કામ કરે છે" captions
+    const QUESTIONS = [
+      // Chapter 1
+      { id: 1, ch: 1, chName: "પ્રકરણ 1: કમ્પ્યુટર પરિચય", q: "પછીના ટૅબસ્ટૉપ પર કર્સરને ખસેડવા માટે કઈ કીનો ઉપયોગ કરવામાં આવે છે?", opts: ["Enter", "Tab", "Ctrl", "Shift"], ans: 1, scene: "q1", how: "Tab કી દબાવતાં કર્સર સીધું આગળના નિશ્ચિત ટૅબસ્ટૉપ (Tab Stop) પર જમ્પ કરે છે.", exp: "Tab કી દબાવવાથી કર્સર સીધું આગળના નિશ્ચિત ટૅબસ્ટૉપ પર જમ્પ કરે છે." },
+      { id: 2, ch: 1, chName: "પ્રકરણ 1: કમ્પ્યુટર પરિચય", q: "જ્યારે પાવર બંધ કરવામાં આવે ત્યારે કયા પ્રકારની મેમરીમાં આવેલ ડેટા નાશ પામે છે?", opts: ["ROM", "SSD", "RAM", "HDD"], ans: 2, scene: "q2", how: "વીજળી ચાલુ હોય ત્યાં સુધી RAM માં ડેટા રહે છે; OFF થતાં જ ભૂંસાઈ જાય છે.", exp: "RAM અસ્થાયી (Volatile) મેમરી છે — પાવર બંધ થતાં જ તેનો ડેટા ભૂંસાઈ જાય છે." },
+      { id: 3, ch: 1, chName: "પ્રકરણ 1: કમ્પ્યુટર પરિચય", q: "કઈ કીનો ઉપયોગ કમાન્ડનો અમલ કરવા માટે થાય છે?", opts: ["Escape", "Enter", "Space", "Tab"], ans: 1, scene: "q3", how: "Enter કી નીચે દબાતાં જ કમાન્ડ RUN થઈને ✓ આઉટપુટ બતાવે છે.", exp: "Enter કી કોઈપણ કમાન્ડ ચલાવવા (Execute) અને નવી લાઈનમાં જવા વપરાય છે." },
+      { id: 4, ch: 1, chName: "પ્રકરણ 1: કમ્પ્યુટર પરિચય", q: "કયા ઇનપુટ સાધન દ્વારા ભૌતિક ડૉક્યુમેન્ટને ડિજિટલ સ્વરૂપમાં રૂપાંતરિત કરી શકાય છે?", opts: ["કી-બોર્ડ", "સ્કૅનર", "માઉસ", "પ્રિન્ટર"], ans: 1, scene: "q4", how: "સ્કૅનરનો લેસર બીમ કાગળ પરથી પસાર થઈને તેને ડિજિટલ ફાઈલમાં ફેરવે છે.", exp: "સ્કૅનર પ્રકાશના બીમ વડે કાગળના ડૉક્યુમેન્ટને ડિજિટલ ફાઈલમાં ફેરવે છે." },
+      { id: 5, ch: 1, chName: "પ્રકરણ 1: કમ્પ્યુટર પરિચય", q: "સિસ્ટમ સૉફ્ટવેરનું પ્રાથમિક કાર્ય શું છે?", opts: ["રમતો રમવી", "ડૉક્યુમેન્ટ બનાવવાં", "હાર્ડવેરનું વ્યવસ્થાપન", "ચિત્રો દોરવાં"], ans: 2, scene: "q5", how: "OS (સિસ્ટમ સૉફ્ટવેર) મધ્યમાં રહીને CPU, Disk અને Printer નું સંચાલન કરે છે.", exp: "સિસ્ટમ સૉફ્ટવેર કમ્પ્યુટરના બધા હાર્ડવેર ઘટકોનું સંચાલન અને સંકલન કરે છે." },
+
+      // Chapter 2
+      { id: 6, ch: 2, chName: "પ્રકરણ 2: કમ્પ્યુટરના પ્રકાર અને ડેટાની રજૂઆત", q: "કમ્પ્યુટર પર વિવિધ કાર્યો કરવા માટે રચાયેલા પ્રોગ્રામના સમૂહને શું કહેવામાં આવે છે?", opts: ["હાર્ડવેર", "ડેટા", "સૉફ્ટવેર", "ઈનપુટ"], ans: 2, scene: "q6", how: "અલગ-અલગ પ્રોગ્રામ બ્લોક્સ જોડાઈને એક સંપૂર્ણ સૉફ્ટવેર પેકેજ બનાવે છે.", exp: "પ્રોગ્રામના સમૂહને સૉફ્ટવેર કહેવાય છે, જે યુઝરના કાર્યો પૂર્ણ કરે છે." },
+      { id: 7, ch: 2, chName: "પ્રકરણ 2: કમ્પ્યુટરના પ્રકાર અને ડેટાની રજૂઆત", q: "કમ્પ્યુટરને શું કરવું તેની સૂચનાઓના સમૂહને શું નામ આપવામાં આવે છે?", opts: ["પ્રોગ્રામ", "હાર્ડવેર", "ડેટા", "સિસ્ટમ"], ans: 0, scene: "q7", how: "Step 1 → Step 2 → Step 3 ક્રમમાં ચાલતી સૂચનાઓ એટલે પ્રોગ્રામ.", exp: "કમ્પ્યુટરને આપવામાં આવતી સૂચનાઓના ક્રમબદ્ધ સમૂહને પ્રોગ્રામ કહે છે." },
+      { id: 8, ch: 2, chName: "પ્રકરણ 2: કમ્પ્યુટરના પ્રકાર અને ડેટાની રજૂઆત", q: "ડેટા સ્ટોરેજમાં 8 બિટ્સના જૂથને શું કહેવામાં આવે છે?", opts: ["કિલોબાઈટ", "બિટ", "બાઈટ", "ગીગાબાઈટ"], ans: 2, scene: "q8", how: "8 બિટ્સ (0 અને 1) ના ખાના ભેગા મળીને 1 બાઈટ (Byte) રચે છે.", exp: "8 બિટ્સ (0/1) ભેગા મળીને 1 બાઈટ (Byte) બનાવે છે." },
+      { id: 9, ch: 2, chName: "પ્રકરણ 2: કમ્પ્યુટરના પ્રકાર અને ડેટાની રજૂઆત", q: "ભારતીય હવામાન વિભાગ દ્વારા હવામાનની આગાહી કયા પ્રકારના કમ્પ્યુટર દ્વારા કરવામાં આવે છે?", opts: ["સર્વર", "સુપરકમ્પ્યુટર", "લૅપટૉપ", "મેઈનફ્રેમ કમ્પ્યુટર"], ans: 1, scene: "q9", how: "સુપરકમ્પ્યુટર હવામાન ગ્રીડ પર રડાર સિગ્નલ ઝડપથી પ્રોસેસ કરીને આગાહી આપે છે.", exp: "અત્યંત ઝડપી અને જટિલ વૈજ્ઞાનિક ગણતરીઓ માટે સુપરકમ્પ્યુટર વપરાય છે." },
+      { id: 10, ch: 2, chName: "પ્રકરણ 2: કમ્પ્યુટરના પ્રકાર અને ડેટાની રજૂઆત", q: "સ્માર્ટ ક્લાસરૂમ્સ અને અભ્યાસ માટે ડિજિટલ સામગ્રીનો ઉપયોગ કયા ક્ષેત્રમાં કમ્પ્યુટર્સનો ઉપયોગ છે?", opts: ["શિક્ષણ", "પરિવહન", "કૃષિ", "સરકારી સેવાઓ"], ans: 0, scene: "q10", how: "સ્માર્ટ બોર્ડ પર ડિજિટલ પાઠ અને ક્વિઝ દ્વારા વિદ્યાર્થીઓને ભણાવાય છે.", exp: "ડિજિટલ બોર્ડ અને ઈ-લર્નિંગ એ શિક્ષણ ક્ષેત્રમાં કમ્પ્યુટરનો ઉપયોગ છે." },
+
+      // Chapter 3
+      { id: 11, ch: 3, chName: "પ્રકરણ 3: ઑપરેટિંગ સિસ્ટમનો પરિચય", q: "નીચેનામાંથી કઈ ઑપરેટિંગ સિસ્ટમ માત્ર ટેક્સ્ટ આધારિત ઇન્ટરફેસ આપે છે?", opts: ["MS-DOS", "Ubuntu ડેસ્કટૉપ", "વિન્ડોઝ 11", "લિનક્સ"], ans: 0, scene: "q11", how: "C:\\> પ્રોમ્પ્ટ પર ટાઈપ કરેલા કમાન્ડથી જ MS-DOS માં કામ થાય છે.", exp: "MS-DOS માં ગ્રાફિક્સ નહીં, માત્ર કમાન્ડ પ્રોમ્પ્ટ (C:\\>) દ્વારા કામ થાય છે." },
+      { id: 12, ch: 3, chName: "પ્રકરણ 3: ઑપરેટિંગ સિસ્ટમનો પરિચય", q: "નીચેનામાંથી કઈ ઑપરેટિંગ સિસ્ટમ મલ્ટિ-યુઝર તરીકે સેવાઓ પૂરી પાડવા માટે ડિઝાઇન કરવામાં આવી છે?", opts: ["મોબાઈલ ઑપરેટિંગ સિસ્ટમ", "સર્વર ઑપરેટિંગ સિસ્ટમ", "ડેસ્કટૉપ ઑપરેટિંગ સિસ્ટમ", "ઍન્ડ્રૉઇડ ઑપરેટિંગ સિસ્ટમ"], ans: 1, scene: "q12", how: "કેન્દ્રિય સર્વર એકસાથે PC-1, PC-2 અને PC-3 ને ડેટા પેકેટ મોકલે છે.", exp: "સર્વર OS નેટવર્ક પર એકસાથે અનેક ક્લાયન્ટ્સને ડેટા અને સેવાઓ આપે છે." },
+      { id: 13, ch: 3, chName: "પ્રકરણ 3: ઑપરેટિંગ સિસ્ટમનો પરિચય", q: "મોબાઈલ ઑપરેટિંગ સિસ્ટમની મુખ્ય લાક્ષણિકતા શું છે?", opts: ["મલ્ટિ-યુઝર સેવાઓ", "વ્યક્તિગત ઉપયોગ માટે", "કમ્યુનિકેશન", "વિસ્તૃતીકરણ"], ans: 2, scene: "q13", how: "ફોનમાંથી વાયરલેસ તરંગો દ્વારા કૉલ, મેસેજ અને ડેટા કમ્યુનિકેશન થાય છે.", exp: "મોબાઈલ OS મુખ્યત્વે કૉલ, મેસેજ અને નેટવર્ક કમ્યુનિકેશન માટે બને છે." },
+      { id: 14, ch: 3, chName: "પ્રકરણ 3: ઑપરેટિંગ સિસ્ટમનો પરિચય", q: "નીચેનામાંથી કયું કર્નલનું કાર્ય નથી?", opts: ["પ્રોસેસને મેમરી ફાળવવી", "I/O ડિવાઈસ સાથે કમ્યુનિકેશન", "પ્રોસેસ શેડ્યૂલિંગ", "યુઝર ઈન્ટરફેસ"], ans: 3, scene: "q14", how: "કર્નલ હાર્ડવેર બાજુ રહે છે; યુઝર ઈન્ટરફેસ (UI) શેલની સીમા બહાર છે.", exp: "કર્નલ હાર્ડવેર અને મેમરી સંભાળે છે; યુઝર ઈન્ટરફેસ શેલ (Shell) આપે છે." },
+      { id: 15, ch: 3, chName: "પ્રકરણ 3: ઑપરેટિંગ સિસ્ટમનો પરિચય", q: "નીચેનામાંથી કઈ ફાઈલ સિસ્ટમ ઍપલ સિસ્ટમમાં વપરાય છે?", opts: ["APFS", "ext4", "NTFS", "FAT32"], ans: 0, scene: "q15", how: "Apple ડ્રાઈવ પર APFS ફાઈલ સિસ્ટમ ફાઈલોને ઝડપથી ગોઠવે છે.", exp: "APFS એટલે Apple File System (ext4 = Linux, NTFS = Windows)." },
+
+      // Chapter 4
+      { id: 16, ch: 4, chName: "પ્રકરણ 4: ઉબુન્ટુનો પરિચય", q: "ઉબુન્ટુની રચના કઈ સંસ્થા દ્વારા કરવામાં આવી છે?", opts: ["રેડ હેટ", "ફેડોરા", "કેનોનિકલ", "માઈક્રોસૉફ્ટ"], ans: 2, scene: "q16", how: "Canonical સંસ્થાના રિંગ-લોગો હેઠળ Ubuntu OS વિકસાવવામાં આવે છે.", exp: "ઉબુન્ટુ (Ubuntu) ઓપન-સોર્સ OS ની રચના કેનોનિકલ (Canonical) એ કરી છે." },
+      { id: 17, ch: 4, chName: "પ્રકરણ 4: ઉબુન્ટુનો પરિચય", q: "ઉબુન્ટુમાં ફાઈલ્સનું લિસ્ટ જોવા માટે કયા કમાન્ડનો ઉપયોગ થાય છે?", opts: ["List", "Show", "ls", "dir"], ans: 2, scene: "q17", how: "ls કમાન્ડ ટર્મિનલમાં notes.txt, photo.png જેવી ફાઈલોની યાદી બતાવે છે.", exp: "ટર્મિનલમાં ls કમાન્ડ ફાઈલો અને ફોલ્ડર્સની યાદી (List) બતાવે છે." },
+      { id: 18, ch: 4, chName: "પ્રકરણ 4: ઉબુન્ટુનો પરિચય", q: "ઉબુન્ટુ ડિફૉલ્ટરૂપે કયા ડેસ્કટૉપ ઍન્વાયરમેન્ટનો ઉપયોગ કરે છે?", opts: ["KDE", "LXDE", "XFCE", "GNOME"], ans: 3, scene: "q18", how: "GNOME ડેસ્કટૉપના નીચેના Dock પર એપ્લિકેશન આઈકન દેખાય છે.", exp: "ઉબુન્ટુનું ડિફૉલ્ટ ગ્રાફિકલ ડેસ્કટૉપ ઍન્વાયરમેન્ટ GNOME છે." },
+      { id: 19, ch: 4, chName: "પ્રકરણ 4: ઉબુન્ટુનો પરિચય", q: "ઉબુન્ટુમાં ફાઈલની કૉપી કરવા માટે કયા કમાન્ડનો ઉપયોગ થાય છે?", opts: ["mv", "cp", "rm", "copy"], ans: 1, scene: "q19", how: "cp file1.txt file2.txt મૂળ ફાઈલ રાખીને નવી નકલ બનાવે છે.", exp: "cp (Copy) કમાન્ડ ફાઈલની નકલ બનાવે છે; mv ખસેડે છે અને rm ભૂંસે છે." },
+      { id: 20, ch: 4, chName: "પ્રકરણ 4: ઉબુન્ટુનો પરિચય", q: "ઉબુન્ટુમાં કયો યુઝર ઍડમિનિસ્ટ્રેટિવ કાર્યો કરી શકે છે?", opts: ["રૂટ (Root)", "યુઝર (User)", "સિસ્ટમ (System)", "ગેસ્ટ (Guest)"], ans: 0, scene: "q20", how: "Root (sudo) એડમિન બેજ સિસ્ટમ અપડેટ અને સેટિંગ્સને મંજૂરી આપે છે.", exp: "Root એ સુપર-યુઝર (Admin) છે જેને સિસ્ટમ સેટિંગ્સના સંપૂર્ણ અધિકાર હોય છે." },
+
+      // Chapter 5
+      { id: 21, ch: 5, chName: "પ્રકરણ 5: ઉબુન્ટુની યુટિલિટીઝ", q: "ઉબુન્ટુમાં Geditનો પ્રાથમિક હેતુ શું છે?", opts: ["સિસ્ટમ ફાઈલનું સંચાલન કરવું.", "ટેક્સ્ટ ફાઈલને ઍડિટ કરવી.", "ઈન્ટરનેટ બ્રાઉઝ કરવું.", "મલ્ટિમીડિયા ફાઈલ પ્લે કરવી."], ans: 1, scene: "q21", how: "Gedit એડિટરમાં કર્સર આગળ વધીને સાદું ટેક્સ્ટ લખે છે.", exp: "Gedit એ ઉબુન્ટુમાં સાદી ટેક્સ્ટ ફાઈલો લખવા અને સુધારવાનું એડિટર છે." },
+      { id: 22, ch: 5, chName: "પ્રકરણ 5: ઉબુન્ટુની યુટિલિટીઝ", q: "મુખ્યત્વે GIMPનો ઉપયોગ શેના માટે થાય છે?", opts: ["કોડ લખવા", "ઈમેજ ઍડિટિંગ અને ગ્રાફિક ડિઝાઈન", "ઑડિયો મિક્સિંગ", "3D મૉડલિંગ"], ans: 1, scene: "q22", how: "GIMP કેનવાસ પર બ્રશ ફરીને રંગ અને ગ્રાફિક અસર ઉમેરે છે.", exp: "GIMP ફોટો એડિટિંગ અને ગ્રાફિક ડિઝાઈન માટેનું લોકપ્રિય ટૂલ છે." },
+      { id: 23, ch: 5, chName: "પ્રકરણ 5: ઉબુન્ટુની યુટિલિટીઝ", q: "ઈમેજના અનિચ્છનીય ભાગોને કાપીને દૂર કરવા માટે GIMP કયું ટૂલ શ્રેષ્ઠ છે?", opts: ["સ્કેલ ટૂલ (Scale tool)", "ક્રૉપ ટૂલ (Crop tool)", "સ્મજ ટૂલ (Smudge tool)", "પાથ ટૂલ (Path tool)"], ans: 1, scene: "q23", how: "Crop ફ્રેમ અંદરના ભાગને રાખીને બહારના ખૂણા કાપી નાખે છે.", exp: "ક્રૉપ ટૂલ (Crop tool) ફોટાની બહારનો બિનજરૂરી ભાગ કાપી નાખે છે." },
+      { id: 24, ch: 5, chName: "પ્રકરણ 5: ઉબુન્ટુની યુટિલિટીઝ", q: "ઈમેજને રિસાઈઝ કરવા માટે કયા GIMP ટૂલનો ઉપયોગ થાય છે?", opts: ["સ્કેલ ટૂલ", "ક્રૉપ ટૂલ", "સ્મજ ટૂલ", "પાથ ટૂલ"], ans: 0, scene: "q24", how: "Scale ટૂલ ઈમેજના માપને નાનાથી મોટા (Resize) પ્રમાણમાં બદલે છે.", exp: "સ્કેલ ટૂલ (Scale tool) વડે ઈમેજની લંબાઈ-પહોળાઈ (Resize) બદલી શકાય છે." },
+      { id: 25, ch: 5, chName: "પ્રકરણ 5: ઉબુન્ટુની યુટિલિટીઝ", q: "નીચેનામાંથી કયો મૉડ ઉબુન્ટુ કેલ્ક્યુલેટરમાં ડિફૉલ્ટરૂપે ઉપલબ્ધ નથી?", opts: ["બેઝિક મૉડ", "સાયન્ટિફિક મૉડ", "ફાઈનાન્સિયલ મૉડ", "ગ્રાફિક મૉડ"], ans: 3, scene: "q25", how: "Basic, Scientific અને Financial મોડ હાજર છે; Graph મોડ નથી.", exp: "કેલ્ક્યુલેટરમાં Basic, Scientific અને Financial મોડ હોય છે; ગ્રાફિક મૉડ નથી." },
+
+      // Chapter 6
+      { id: 26, ch: 6, chName: "પ્રકરણ 6: વર્ડ પ્રોસેસિંગના મૂળભૂત ખ્યાલો", q: "નીચેનામાંથી કયું વર્ડ પ્રોસેસરનું ઉદાહરણ છે?", opts: ["એમએસ પેઈન્ટ (MS Paint)", "લિબ્રેઑફિસ રાઈટર (LibreOffice Writer)", "વીએલસી પ્લેયર (VLC Player)", "ગૂગલ ક્રોમ (Google Chrome)"], ans: 1, scene: "q26", how: "Writer ડૉક્યુમેન્ટ પેજ પર ફકરા અને હેડિંગ ગોઠવાય છે.", exp: "લિબ્રેઑફિસ રાઈટર એ દસ્તાવેજ બનાવવા માટેનું વર્ડ પ્રોસેસર છે." },
+      { id: 27, ch: 6, chName: "પ્રકરણ 6: વર્ડ પ્રોસેસિંગના મૂળભૂત ખ્યાલો", q: "વર્ડ પ્રોસેસરનું પ્રાથમિક કાર્ય શું છે?", opts: ["ઑડિયો ફાઈલ વગાડવી", "ટેક્સ્ટ ડૉક્યુમેન્ટ્સ બનાવવા અને ઍડિટ કરવા", "વેબ સાઈટ્સ ડિઝાઈન કરવી", "ઈન્ટરનેટ બ્રાઉઝ કરવું"], ans: 1, scene: "q27", how: "લખાણને Bold, Italic અને વ્યવસ્થિત લાઈનોમાં ફોર્મેટ કરાય છે.", exp: "વર્ડ પ્રોસેસરમાં લખાણ ટાઈપ, એડિટ અને ફોર્મેટ કરવાનું મુખ્ય કામ થાય છે." },
+      { id: 28, ch: 6, chName: "પ્રકરણ 6: વર્ડ પ્રોસેસિંગના મૂળભૂત ખ્યાલો", q: "નીચેનામાંથી કઈ વર્ડ પ્રોસેસરની લાક્ષણિકતા નથી?", opts: ["સ્પેલ ચેક", "ટેક્સ્ટ ફૉર્મેટિંગ", "વીડિયો ઍડિટિંગ", "કૉપી અને પેસ્ટ"], ans: 2, scene: "q28", how: "વીડિયો ક્લિપ પર ક્રોસ (✕) બતાવે છે કે તે Writer નું કામ નથી.", exp: "વીડિયો ઍડિટિંગ એ વર્ડ પ્રોસેસરની લાક્ષણિકતા નથી." },
+      { id: 29, ch: 6, chName: "પ્રકરણ 6: વર્ડ પ્રોસેસિંગના મૂળભૂત ખ્યાલો", q: "કયો વિકલ્પ આપણને રાઈટરમાં ડૉક્યુમેન્ટને અલગ નામ અથવા અલગ જગ્યા પર સેવ કરવાની સવલત આપે છે?", opts: ["સેવ (Save)", "ક્લૉઝ (Close)", "સેવ ઍઝ (Save As)", "ઍક્સપૉર્ટ (Export)"], ans: 2, scene: "q29", how: "મૂળ ફાઈલમાંથી નવી ફાઈલ (Copy/New Name) ફોલ્ડરમાં સેવ થાય છે.", exp: "Save As વડે ફાઈલની નવી નકલ અલગ નામ અથવા ફોલ્ડરમાં સાચવી શકાય છે." },
+      { id: 30, ch: 6, chName: "પ્રકરણ 6: વર્ડ પ્રોસેસિંગના મૂળભૂત ખ્યાલો", q: "રાઈટરમાં ડૉક્યુમેન્ટના પેજીસમાં ફરવા માટે નીચેનામાંથી કોનો ઉપયોગ થાય છે?", opts: ["ટાઈટલ બાર (Title Bar)", "સર્ચ બાર (Search Bar)", "સ્ટેટસ બાર (Status Bar)", "સ્ક્રોલ બાર (Scroll Bar)"], ans: 3, scene: "q30", how: "જમણા સ્ક્રોલ ટ્રેક પર થમ્બ નીચે-ઉપર ખસીને પાનાં બદલે છે.", exp: "સ્ક્રોલ બાર (Scroll Bar) દ્વારા પાનાને ઉપર-નીચે ખસેડી શકાય છે." },
+
+      // Chapter 7
+      { id: 31, ch: 7, chName: "પ્રકરણ 7: ડોક્યુમેન્ટ સાથે કામગીરી", q: "લિબ્રેઑફિસ રાઈટરમાં શબ્દને સિલેક્ટ કરવા માટે નીચેનામાંથી કઈ તકનિકનો ઉપયોગ થાય છે?", opts: ["સિંગલ ક્લિક", "ડબલ-ક્લિક", "ટ્રિપલ-ક્લિક", "રાઈટ-ક્લિક"], ans: 1, scene: "q31", how: "2× Click થતાં આખો શબ્દ હાઈલાઈટ (Select) થઈ જાય છે.", exp: "શબ્દ પર ડબલ-ક્લિક કરવાથી આખો શબ્દ પસંદ (Select) થાય છે." },
+      { id: 32, ch: 7, chName: "પ્રકરણ 7: ડોક્યુમેન્ટ સાથે કામગીરી", q: "નીચેનામાંથી Undo ઑપરેશન માટેની શૉર્ટ-કટ કી કઈ છે?", opts: ["Ctrl + X", "Ctrl + Y", "Ctrl + Z", "Ctrl + R"], ans: 2, scene: "q32", how: "Ctrl + Z દબાવતાં છેલ્લું પગલું પાછું ફરે છે.", exp: "Ctrl + Z દબાવવાથી છેલ્લી ક્રિયા પાછી ફરે છે (Undo)." },
+      { id: 33, ch: 7, chName: "પ્રકરણ 7: ડોક્યુમેન્ટ સાથે કામગીરી", q: "નીચેનામાંથી કયું ફીચર સ્પેલિંગ્સને આપમેળે સુધારવાની સવલત આપે છે?", opts: ["ઑટો કમ્પ્લિટ", "ઑટો કરેક્ટ", "ઑટો ટેક્સ્ટ", "ઑટો ફિલ"], ans: 1, scene: "q33", how: "ખોટું 'teh' આપમેળે સાચા 'the' માં ફેરવાય છે.", exp: "ઑટો કરેક્ટ ટાઈપિંગ વખતે થતી સામાન્ય ભૂલો આપમેળે સુધારે છે." },
+      { id: 34, ch: 7, chName: "પ્રકરણ 7: ડોક્યુમેન્ટ સાથે કામગીરી", q: "નીચેનામાંથી કયા ઑરિએન્ટેશનમાં ડૉક્યુમેન્ટ તેની ઊંચાઈ કરતાં પહોળાઈમાં વધુ હોય છે?", opts: ["પોર્ટ્રેટ", "લૅન્ડસ્કેપ", "વિન્ડો", "બ્લૉક"], ans: 1, scene: "q34", how: "Portrait (ઊભું) ની સરખામણીમાં Landscape (આડું) પાનું પહોળું હોય છે.", exp: "લૅન્ડસ્કેપ (Landscape) એટલે આડું પાનું — પહોળાઈ ઊંચાઈ કરતાં વધુ હોય છે." },
+      { id: 35, ch: 7, chName: "પ્રકરણ 7: ડોક્યુમેન્ટ સાથે કામગીરી", q: "ટેક્સ્ટને સેન્ટર અસાઈન કરવા માટે નીચેનામાંથી કઈ શૉર્ટ-કટ કીનો ઉપયોગ થાય છે?", opts: ["Ctrl + L", "Ctrl + E", "Ctrl + R", "Ctrl + J"], ans: 1, scene: "q35", how: "Ctrl + E દબાવતાં લખાણ ડાબેથી ખસીને બરાબર મધ્યમાં આવે છે.", exp: "Ctrl + E દબાવવાથી લખાણ પાનાની મધ્યમાં (Center) ગોઠવાય છે." },
+
+      // Chapter 8
+      { id: 36, ch: 8, chName: "પ્રકરણ 8: ટેબલ, પિક્ચર અને મેઈલ મર્જ", q: "રો અને કૉલમના છેદથી બનતા ભાગને શું કહે છે?", opts: ["ટેબલ", "ઑટોફૉર્મેટ", "સેલ", "નેસ્ટેડ ટેબલ"], ans: 2, scene: "q36", how: "Row 2 અને Col 2 જ્યાં છેદે છે તે ખાનું Cell (સેલ) ચમકે છે.", exp: "Row અને Column જ્યાં મળે છે તે ખાનાને સેલ (Cell) કહે છે." },
+      { id: 37, ch: 8, chName: "પ્રકરણ 8: ટેબલ, પિક્ચર અને મેઈલ મર્જ", q: "પ્રિન્ટ ડાયલૉગ બૉક્સ ખોલવા માટેનો કી-બોર્ડ શૉર્ટ-કટ કયો છે?", opts: ["Ctrl + P", "Alt + P", "Ctrl + Alt + P", "Ctrl + Space + P"], ans: 0, scene: "q37", how: "Ctrl + P ડાયલૉગમાંથી Copies પસંદ કરી પાનું પ્રિન્ટ થાય છે.", exp: "Ctrl + P દબાવવાથી પ્રિન્ટ ડાયલૉગ બૉક્સ ખૂલે છે." },
+      { id: 38, ch: 8, chName: "પ્રકરણ 8: ટેબલ, પિક્ચર અને મેઈલ મર્જ", q: "કાગળ પર પ્રિન્ટ થયેલ ડૉક્યુમેન્ટને અન્ય કયા નામથી ઓળખવામાં આવે છે?", opts: ["ચાર્ટ કૉપી", "હાર્ડ કૉપી", "સૉફ્ટ કૉપી", "ડુપ્લિકેટ કૉપી"], ans: 1, scene: "q38", how: "પ્રિન્ટર ટ્રેમાંથી બહાર આવતું ભૌતિક કાગળ એટલે Hard Copy.", exp: "કાગળ પર પ્રિન્ટ થયેલું દસ્તાવેજ હાર્ડ કૉપી (Hard Copy) કહેવાય." },
+      { id: 39, ch: 8, chName: "પ્રકરણ 8: ટેબલ, પિક્ચર અને મેઈલ મર્જ", q: "સરળતાથી અનેક વ્યક્તિઓ માટેના અંગત ડૉક્યુમેન્ટ બનાવવા માટે શેનો ઉપયોગ કરવામાં આવે છે?", opts: ["ટેબલ", "ઑટોફૉર્મેટ", "ઑટોમેઈલ", "મેઈલ મર્જ"], ans: 3, scene: "q39", how: "એક મુખ્ય પત્રમાંથી 3 અલગ-અલગ નામવાળા પત્રો ફેલાય છે.", exp: "મેઈલ મર્જ મુખ્ય પત્ર અને ડેટા સોર્સને જોડીને અનેક પત્રો તૈયાર કરે છે." },
+      { id: 40, ch: 8, chName: "પ્રકરણ 8: ટેબલ, પિક્ચર અને મેઈલ મર્જ", q: "કયા સાધન દ્વારા જટિલ વિગતોને રૉ અને કૉલમમાં વહેંચીને સુવ્યવસ્થિત ગોઠવી શકાય છે?", opts: ["ઈમેજ", "ટેબલ", "મેઈલ મર્જ", "પ્રિન્ટ"], ans: 1, scene: "q40", how: "કૉલમ મુજબ ડેટા હાઈલાઈટ થઈને સરળ વાંચન માટે ગોઠવાય છે.", exp: "ટેબલ માહિતીને Row અને Column માં વ્યવસ્થિત રજૂ કરે છે." },
+
+      // Chapter 9
+      { id: 41, ch: 9, chName: "પ્રકરણ 9: પ્રેઝન્ટેશન સોફ્ટવેરનો પરિચય", q: "નીચેનામાંથી કયું પ્રેઝન્ટેશન સૉફ્ટવેર છે?", opts: ["Impress", "Writer", "Base", "Calc"], ans: 0, scene: "q41", how: "સ્લાઈડ્સનો ડેક (Deck) આગળ-પાછળ ગોઠવાઈને પ્રેઝન્ટેશન બને છે.", exp: "લિબ્રેઑફિસ Impress એ પ્રેઝન્ટેશન (Slides) બનાવવાનું સોફ્ટવેર છે." },
+      { id: 42, ch: 9, chName: "પ્રકરણ 9: પ્રેઝન્ટેશન સોફ્ટવેરનો પરિચય", q: "ઇમ્પ્રેસ વિન્ડોમાં સૌથી ઉપર આવેલા આડા પટ્ટાને શું કહે છે?", opts: ["સ્ટેટસ બાર", "સ્ટાન્ડર્ડ ટૂલબાર", "ટાઇટલ બાર", "ડ્રૉઇંગ ટૂલબાર"], ans: 2, scene: "q42", how: "વિન્ડોની ટોચના Title Bar પર ફાઈલનું નામ દેખાય છે.", exp: "વિન્ડોની ટોચના પટ્ટાને ટાઇટલ બાર (Title Bar) કહે છે." },
+      { id: 43, ch: 9, chName: "પ્રકરણ 9: પ્રેઝન્ટેશન સોફ્ટવેરનો પરિચય", q: "ઇમ્પ્રેસ વિન્ડોમાં શેના પર New, Open અને Save ટૂલ બટન આપવામાં આવ્યા છે?", opts: ["ડ્રૉઇંગ ટૂલબાર", "લાઇન ઍન્ડ ફિલિંગ ટૂલબાર", "સ્ટાન્ડર્ડ ટૂલબાર", "પિક્ચર ટૂલબાર"], ans: 2, scene: "q43", how: "Standard Toolbar પરના New, Open અને Save બટન ક્રમશઃ દબાય છે.", exp: "સ્ટાન્ડર્ડ ટૂલબાર પર New, Open, Save જેવા ટૂલ બટન હોય છે." },
+      { id: 44, ch: 9, chName: "પ્રકરણ 9: પ્રેઝન્ટેશન સોફ્ટવેરનો પરિચય", q: "સમય સાથે કરવામાં આવતા વિઝ્યુઅલ ફેરફારોને શું કહે છે?", opts: ["Image", "Audio", "Text", "Animation"], ans: 3, scene: "q44", how: "ટાઈમલાઈન પર પ્લેહેડ ખસે તેમ વિઝ્યુઅલ અસર બદલાય છે.", exp: "ઘટકોને ગતિમાન અસર આપવાની પ્રક્રિયાને Animation કહે છે." },
+      { id: 45, ch: 9, chName: "પ્રકરણ 9: પ્રેઝન્ટેશન સોફ્ટવેરનો પરિચય", q: "આખા સ્ક્રીન પર સ્લાઇડ શો રજૂ કરવા માટે કઈ શૉર્ટ-કટ કીનો ઉપયોગ કરવામાં આવે છે?", opts: ["F3", "F5", "F7", "F10"], ans: 1, scene: "q45", how: "F5 દબાવતાં સ્લાઈડ પૂરા સ્ક્રીન (Full Screen) પર વિસ્તરે છે.", exp: "F5 કી દબાવવાથી શરૂઆતથી ફૂલ-સ્ક્રીન સ્લાઇડ શો શરૂ થાય છે." },
+
+      // Chapter 10
+      { id: 46, ch: 10, chName: "પ્રકરણ 10: પ્રેઝન્ટેશનમાં અન્ય સુધારા", q: "ઇમ્પ્રેસમાં સેવ કરેલ પ્રેઝન્ટેશન ખોલવા માટે કઈ શૉર્ટ-કટ કીનો ઉપયોગ કરવામાં આવે છે?", opts: ["Ctrl + P", "Ctrl + S", "Ctrl + X", "Ctrl + O"], ans: 3, scene: "q46", how: "Ctrl + O થી ફોલ્ડરનું ઢાંકણ ખૂલીને સેવ કરેલી ફાઈલ બહાર આવે છે.", exp: "Ctrl + O (Open) વડે સેવ કરેલું પ્રેઝન્ટેશન ખોલી શકાય છે." },
+      { id: 47, ch: 10, chName: "પ્રકરણ 10: પ્રેઝન્ટેશનમાં અન્ય સુધારા", q: "સ્લાઇડના ઘટકોને ઍનિમેશન અસર આપવા માટે 'Tasks Panes'ના કયા વિભાગનો ઉપયોગ થાય છે?", opts: ["સ્લાઇડ ટ્રાન્ઝિશન", "માસ્ટર સ્લાઇડ", "ટેબલ ડિઝાઈન", "કસ્ટમ ઍનિમેશન"], ans: 3, scene: "q47", how: "Tasks Pane માંથી Custom Animation પસંદ કરતાં તારો ચમકે છે.", exp: "કસ્ટમ ઍનિમેશન દ્વારા સ્લાઈડના લખાણ કે ચિત્રને અસર અપાય છે." },
+      { id: 48, ch: 10, chName: "પ્રકરણ 10: પ્રેઝન્ટેશનમાં અન્ય સુધારા", q: "'Drawing' ટૂલબારના કયા ટૂલ દ્વારા વર્તુળ આકાર દોરી શકાય છે?", opts: ["Circle", "Ellipse", "Rectangle", "Arrow"], ans: 1, scene: "q48", how: "Ellipse ટૂલથી ગોળ/લંબગોળ આકારની રેખા પૂર્ણ થાય છે.", exp: "Drawing ટૂલબારમાં Ellipse ટૂલથી વર્તુળ કે લંબગોળ દોરી શકાય છે." },
+      { id: 49, ch: 10, chName: "પ્રકરણ 10: પ્રેઝન્ટેશનમાં અન્ય સુધારા", q: "કલાત્મક લખાણ ઉમેરવા માટે કયા ટૂલનો ઉપયોગ કરવામાં આવે છે?", opts: ["Slide Transition", "Custom Animation", "Slide Master", "Fontwork Gallery"], ans: 3, scene: "q49", how: "Fontwork Gallery કલાત્મક લખાણને તરંગાકાર સ્ટાઈલ આપે છે.", exp: "Fontwork Gallery થી રંગબેરંગી અને કલાત્મક લખાણ ઉમેરી શકાય છે." },
+      { id: 50, ch: 10, chName: "પ્રકરણ 10: પ્રેઝન્ટેશનમાં અન્ય સુધારા", q: "'Rehearse Timings' વિકલ્પ કયા મેનુમાં આપવામાં આવ્યો છે?", opts: ["Edit", "Slide", "Slide Show", "Tools"], ans: 2, scene: "q50", how: "સ્ટોપવોચનો કાંટો ફરીને દરેક સ્લાઈડનો સમય માપે છે.", exp: "Slide Show મેનુમાં આવેલું Rehearse Timings સ્લાઈડનો સમય રેકોર્ડ કરે છે." },
+
+      // Chapter 11
+      { id: 51, ch: 11, chName: "પ્રકરણ 11: કમ્પ્યુટર સુરક્ષાનો પરિચય", q: "સાઇબર સુરક્ષાનો પ્રાથમિક ઉદ્દેશ શું છે?", opts: ["કમ્પ્યુટરની ઝડપ વધારવી", "ડિજિટલ ડેટાને અનાધિકૃત ઍક્સેસથી સુરક્ષા આપવી", "ઈન્ટરનેટ બૅન્ડવિડ્થ વધારવી", "ગ્રાફિકની ગુણવત્તા સુધારવી"], ans: 1, scene: "q51", how: "સુરક્ષા કવચ (Shield) બહારના હુમલાને અટકાવીને ડેટાને સુરક્ષિત રાખે છે.", exp: "અનધિકૃત વ્યક્તિ કે હેકર્સથી ડિજિટલ ડેટાનું રક્ષણ કરવું એ મુખ્ય ઉદ્દેશ છે." },
+      { id: 52, ch: 11, chName: "પ્રકરણ 11: કમ્પ્યુટર સુરક્ષાનો પરિચય", q: "ડેટાને અનલૉક કરવા માટે ચુકવણીની માંગણી કરતી જોખમોની શ્રેણી કઈ છે?", opts: ["રેન્સમવેર", "વાઈરસ", "ટ્રોજન", "ઍડવેર"], ans: 0, scene: "q52", how: "Ransomware ફાઈલોને લૉક કરીને ચુકવણી (₹) ની માંગણી બતાવે છે.", exp: "રેન્સમવેર (Ransomware) ફાઈલોને લૉક કરીને ખોલવા માટે ખંડણી માંગે છે." },
+      { id: 53, ch: 11, chName: "પ્રકરણ 11: કમ્પ્યુટર સુરક્ષાનો પરિચય", q: "પબ્લિક Wi-Fi નેટવર્કનો ઉપયોગ કરવો શા માટે જોખમી છે?", opts: ["હૅકર આપણો ડેટા ચોરી શકે છે.", "આવી લિંક પર ક્લિક કરવું સલામત છે.", "તેને પાસવર્ડની જરૂર પડે છે.", "તે વધુ મોંઘું છે."], ans: 0, scene: "q53", how: "ખુલ્લા Wi-Fi સિગ્નલ વચ્ચે હૅકર ડેટા ઈન્ટરસેપ્ટ કરી શકે છે.", exp: "અસુરક્ષિત પબ્લિક Wi-Fi પર હેકર્સ તમારો ડેટા ઈન્ટરસેપ્ટ કરી શકે છે." },
+      { id: 54, ch: 11, chName: "પ્રકરણ 11: કમ્પ્યુટર સુરક્ષાનો પરિચય", q: "નીચેનામાંથી કયો મલવેરનો એક પ્રકાર છે?", opts: ["ફાયરવૉલ", "વાઈરસ", "ઍન્ક્રિપ્શન", "બ્રાઉઝર"], ans: 1, scene: "q54", how: "સ્કેનર બાર વાઈરસને પકડીને સાફ (Clean) કરે છે.", exp: "વાઈરસ (Virus) એ Malware નો પ્રકાર છે; એન્ટિવાયરસ તેને સ્કેન કરી દૂર કરે છે." },
+      { id: 55, ch: 11, chName: "પ્રકરણ 11: કમ્પ્યુટર સુરક્ષાનો પરિચય", q: "મૂળભૂત સાઇબર સુરક્ષા પ્રથાઓમાં \"ન કરવા યોગ્ય (don't)\" શું છે?", opts: ["મજબૂત, અનન્ય પાસવર્ડનો ઉપયોગ કરવો", "અસુરક્ષિત વેબ સાઇટ્સ પર વ્યક્તિગત ડેટા શેર કરવો", "સાર્વજનિક કમ્પ્યુટરમાંથી લૉગ-આઉટ કરવું", "ટુ-ફૅક્ટર ઑથેન્ટિકેશન ચાલુ કરવું"], ans: 1, scene: "q55", how: "અસુરક્ષિત સાઈટ (લાલ) ટાળીને સુરક્ષિત HTTPS (લીલું) પસંદ કરવું જોઈએ.", exp: "અસુરક્ષિત વેબસાઇટ પર ક્યારેય પાસવર્ડ કે અંગત માહિતી શેર ન કરવી જોઈએ." }
+    ];
+
+    // Registry of 55 unique SVG scene builders (q1..q55)
+    const SCENE_BUILDERS = {
+      q1: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="12" y="18" width="256" height="60" rx="10" fill="#0f172a" stroke="#334155"/><line x1="56" y1="26" x2="56" y2="70" stroke="#475569" stroke-dasharray="3 3"/><line x1="188" y1="26" x2="188" y2="70" stroke="#22c55e" stroke-dasharray="3 3"/><g class="svg-tab-cursor"><rect x="48" y="34" width="16" height="28" rx="3" fill="#22c55e" opacity="0.25"/><line x1="56" y1="32" x2="56" y2="64" stroke="#22c55e" stroke-width="3"/></g><text x="34" y="88" fill="#94a3b8" font-size="10">Start</text><text x="164" y="88" fill="#86efac" font-size="10" font-weight="bold">TabStop ✓</text></svg>`,
+      q2: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="34" y="22" width="212" height="50" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="2"/><g class="svg-ram-data"><rect x="52" y="34" width="34" height="26" rx="4" fill="#34d399"/><rect x="96" y="34" width="34" height="26" rx="4" fill="#34d399"/><rect x="140" y="34" width="34" height="26" rx="4" fill="#34d399"/><text x="186" y="52" fill="#ecfdf5" font-size="12" font-weight="bold">RAM</text></g><text x="54" y="88" fill="#fca5a5" font-size="10" font-weight="bold">⚡ OFF → Data Cleared</text></svg>`,
+      q3: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><g class="svg-enter-key"><rect x="54" y="18" width="172" height="52" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/><text x="140" y="43" text-anchor="middle" fill="#e0f2fe" font-size="14" font-weight="bold">ENTER ↵</text><text x="140" y="61" text-anchor="middle" fill="#86efac" font-size="10">RUN OK ✓</text></g></svg>`,
+      q4: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="65" y="12" width="150" height="72" rx="8" fill="#0f172a" stroke="#64748b" stroke-width="2"/><line x1="82" y1="32" x2="198" y2="32" stroke="#475569" stroke-width="3"/><line x1="82" y1="50" x2="178" y2="50" stroke="#475569" stroke-width="3"/><rect x="68" y="14" width="144" height="8" rx="3" fill="#22c55e" class="svg-scan-beam"/></svg>`,
+      q5: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="114" y="28" width="52" height="40" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/><text x="140" y="52" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="bold">OS</text><g class="svg-gear-cw"><circle cx="62" cy="48" r="16" fill="none" stroke="#22c55e" stroke-width="4" stroke-dasharray="6 4"/></g><g class="svg-gear-ccw"><circle cx="218" cy="48" r="16" fill="none" stroke="#38bdf8" stroke-width="4" stroke-dasharray="6 4"/></g></svg>`,
+      q6: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="52" y="24" width="66" height="44" rx="8" fill="#0284c7" class="q6-block-a"/><text x="85" y="50" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">App 1</text><rect x="162" y="24" width="66" height="44" rx="8" fill="#16a34a" class="q6-block-b"/><text x="195" y="50" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">App 2</text><text x="140" y="86" text-anchor="middle" fill="#86efac" font-size="10">Programs = Software</text></svg>`,
+      q7: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="24" y="30" width="54" height="32" rx="6" fill="#1e293b" stroke="#38bdf8"/><text x="51" y="50" text-anchor="middle" fill="#bae6fd" font-size="10">Step 1</text><rect x="113" y="30" width="54" height="32" rx="6" fill="#1e293b" stroke="#22c55e"/><text x="140" y="50" text-anchor="middle" fill="#86efac" font-size="10">Step 2</text><path d="M182 46 H226" stroke="#22c55e" stroke-width="3" class="q7-arrow"/><polygon points="224,39 238,46 224,53" fill="#22c55e" class="q7-arrow"/></svg>`,
+      q8: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto">${["1","0","1","1","0","0","1","0"].map((b,i)=>`<g class="svg-bit-${(i%3)+1}"><rect x="${20+i*30}" y="22" width="24" height="34" rx="5" fill="#14532d" stroke="#22c55e"/><text x="${32+i*30}" y="44" text-anchor="middle" fill="#dcfce7" font-size="13" font-weight="bold">${b}</text></g>`).join("")}<text x="140" y="80" text-anchor="middle" fill="#86efac" font-size="11" font-weight="bold">8 Bits = 1 Byte</text></svg>`,
+      q9: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="44" y="18" width="192" height="60" rx="8" fill="#06283d" stroke="#38bdf8"/><line x1="108" y1="18" x2="108" y2="78" stroke="#0ea5e9" stroke-opacity="0.4"/><line x1="172" y1="18" x2="172" y2="78" stroke="#0ea5e9" stroke-opacity="0.4"/><line x1="44" y1="48" x2="236" y2="48" stroke="#0ea5e9" stroke-opacity="0.4"/><g class="svg-radar-sweep" style="transform-origin:140px 48px;"><line x1="140" y1="48" x2="210" y2="48" stroke="#22c55e" stroke-width="3"/></g></svg>`,
+      q10: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="46" y="14" width="188" height="54" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/><text x="140" y="40" text-anchor="middle" fill="#e0f2fe" font-size="12" font-weight="bold">Smart Classroom</text><text x="140" y="58" text-anchor="middle" fill="#86efac" font-size="10">E-Learning ✓</text><line x1="140" y1="68" x2="140" y2="86" stroke="#94a3b8" stroke-width="3"/></svg>`,
+      q11: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="28" y="14" width="224" height="68" rx="8" fill="#020617" stroke="#334155" stroke-width="2"/><text x="42" y="44" fill="#4ade80" font-size="13" font-family="monospace">C:\\&gt; dir</text><rect x="108" y="32" width="9" height="15" fill="#22c55e" class="svg-cli-cursor"/><text x="42" y="66" fill="#94a3b8" font-size="10">MS-DOS Text Prompt</text></svg>`,
+      q12: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="112" y="14" width="56" height="28" rx="5" fill="#0284c7"/><text x="140" y="32" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">SERVER</text><line x1="112" y1="36" x2="54" y2="68" stroke="#22c55e" stroke-width="2.5" class="svg-packet-line"/><line x1="140" y1="42" x2="140" y2="68" stroke="#22c55e" stroke-width="2.5" class="svg-packet-line"/><line x1="168" y1="36" x2="226" y2="68" stroke="#22c55e" stroke-width="2.5" class="svg-packet-line"/><text x="54" y="84" text-anchor="middle" fill="#cbd5e1" font-size="9">User 1</text><text x="140" y="84" text-anchor="middle" fill="#cbd5e1" font-size="9">User 2</text><text x="226" y="84" text-anchor="middle" fill="#cbd5e1" font-size="9">User 3</text></svg>`,
+      q13: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="48" y="22" width="48" height="52" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/><circle cx="72" cy="48" r="14" fill="none" stroke="#22c55e" stroke-width="2" class="q13-wave"/><path d="M124 48 H216" stroke="#38bdf8" stroke-width="3" class="svg-packet-line"/><circle cx="228" cy="48" r="12" fill="#14532d" stroke="#22c55e"/></svg>`,
+      q14: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="28" y="20" width="96" height="56" rx="8" fill="#0f172a" stroke="#38bdf8"/><text x="76" y="52" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="bold">Kernel</text><line x1="140" y1="14" x2="140" y2="82" stroke="#f59e0b" stroke-width="3" class="q14-wall"/><rect x="156" y="20" width="96" height="56" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-dasharray="4 3"/><text x="204" y="52" text-anchor="middle" fill="#e2e8f0" font-size="12">UI (Shell)</text></svg>`,
+      q15: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><g class="q15-disc"><circle cx="140" cy="48" r="32" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/><circle cx="140" cy="48" r="10" fill="#0f172a" stroke="#22c55e" stroke-width="2"/><line x1="140" y1="16" x2="140" y2="36" stroke="#22c55e" stroke-width="2"/></g><text x="218" y="52" fill="#86efac" font-size="11" font-weight="bold">APFS</text></svg>`,
+      q16: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><circle cx="140" cy="48" r="24" fill="none" stroke="#f97316" stroke-width="4" class="q16-ring"/><circle cx="140" cy="48" r="8" fill="#fb923c"/><text x="140" y="88" text-anchor="middle" fill="#fdba74" font-size="10" font-weight="bold">Canonical • Ubuntu</text></svg>`,
+      q17: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="40" y="14" width="200" height="68" rx="8" fill="#020617" stroke="#334155"/><rect x="52" y="24" width="176" height="14" rx="3" fill="#22c55e" class="q17-row"/><text x="58" y="35" fill="#fff" font-size="10" font-family="monospace">notes.txt   doc.odt</text><text x="58" y="55" fill="#94a3b8" font-size="10" font-family="monospace">Desktop/    Music/</text></svg>`,
+      q18: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="64" y="62" width="152" height="20" rx="10" fill="#1e293b" stroke="#475569"/><circle cx="96" cy="52" r="10" fill="#38bdf8" class="q18-icon"/><circle cx="140" cy="52" r="10" fill="#22c55e" class="q18-icon"/><circle cx="184" cy="52" r="10" fill="#f59e0b" class="q18-icon"/></svg>`,
+      q19: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="36" y="26" width="54" height="44" rx="6" fill="#1e293b" stroke="#38bdf8"/><text x="63" y="52" text-anchor="middle" fill="#bae6fd" font-size="10">file1</text><rect x="36" y="26" width="54" height="44" rx="6" fill="#14532d" stroke="#22c55e" class="q19-copy"/><text x="63" y="52" text-anchor="middle" fill="#dcfce7" font-size="10" class="q19-copy">cp</text><rect x="190" y="26" width="54" height="44" rx="6" fill="none" stroke="#22c55e" stroke-dasharray="4 3"/><text x="217" y="52" text-anchor="middle" fill="#86efac" font-size="10">file2</text></svg>`,
+      q20: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><g class="q20-badge"><path d="M140 14 L172 26 V52 C172 68 158 78 140 84 C122 78 108 68 108 52 V26 Z" fill="#064e3b" stroke="#22c55e" stroke-width="2.5"/><text x="140" y="54" text-anchor="middle" fill="#dcfce7" font-size="12" font-weight="bold">ROOT</text></g></svg>`,
+      q21: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="36" y="16" width="208" height="64" rx="8" fill="#0f172a" stroke="#38bdf8"/><text x="52" y="42" fill="#e2e8f0" font-size="12" font-family="monospace">Hello Gedit</text><line x1="138" y1="30" x2="138" y2="48" stroke="#22c55e" stroke-width="2.5" class="q21-caret"/><text x="52" y="64" fill="#86efac" font-size="10">Plain Text Editor ✓</text></svg>`,
+      q22: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="44" y="18" width="192" height="60" rx="8" fill="#0f172a" stroke="#475569"/><path d="M66 56 Q120 26 176 54" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/><g class="q22-brush"><rect x="86" y="42" width="38" height="10" rx="3" fill="#f59e0b"/></g></svg>`,
+      q23: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="56" y="14" width="168" height="68" rx="6" fill="#1e293b" stroke="#64748b" stroke-dasharray="4 4"/><rect x="82" y="22" width="116" height="52" rx="4" fill="#14532d" stroke="#22c55e" stroke-width="2.5" class="q23-frame"/><text x="140" y="52" text-anchor="middle" fill="#dcfce7" font-size="11" font-weight="bold">CROP ✓</text></svg>`,
+      q24: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="108" y="24" width="64" height="48" rx="6" fill="#0284c7" opacity="0.7" class="q24-box"/><text x="140" y="52" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">SCALE</text></svg>`,
+      q25: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="20" y="34" width="70" height="28" rx="6" class="q25-pill"/><text x="55" y="52" text-anchor="middle" fill="#fff" font-size="10">Basic</text><rect x="105" y="34" width="70" height="28" rx="6" class="q25-pill"/><text x="140" y="52" text-anchor="middle" fill="#fff" font-size="10">Scientific</text><rect x="190" y="34" width="70" height="28" rx="6" fill="#450a0a" stroke="#ef4444"/><text x="225" y="52" text-anchor="middle" fill="#fca5a5" font-size="10">No Graph</text></svg>`,
+      q26: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><g class="q26-doc"><rect x="76" y="14" width="128" height="68" rx="6" fill="#f8fafc"/><text x="140" y="38" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="bold">Writer</text><line x1="94" y1="52" x2="186" y2="52" stroke="#22c55e" stroke-width="3"/><line x1="94" y1="66" x2="164" y2="66" stroke="#64748b" stroke-width="2.5"/></g></svg>`,
+      q27: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><line x1="48" y1="30" x2="232" y2="30" stroke="#22c55e" class="q27-bold"/><line x1="48" y1="50" x2="210" y2="50" stroke="#38bdf8" stroke-width="3"/><line x1="48" y1="70" x2="186" y2="70" stroke="#94a3b8" stroke-width="2.5"/></svg>`,
+      q28: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="74" y="20" width="132" height="56" rx="8" fill="#1e293b" stroke="#f87171"/><text x="140" y="52" text-anchor="middle" fill="#fca5a5" font-size="12" font-weight="bold">VIDEO EDIT</text><line x1="82" y1="26" x2="198" y2="70" stroke="#ef4444" stroke-width="4" class="q28-strike"/></svg>`,
+      q29: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="34" y="26" width="54" height="44" rx="6" fill="#1e293b" stroke="#38bdf8"/><text x="61" y="52" text-anchor="middle" fill="#bae6fd" font-size="10">Old</text><rect x="34" y="26" width="54" height="44" rx="6" fill="#14532d" stroke="#22c55e" class="q29-file"/><text x="61" y="52" text-anchor="middle" fill="#dcfce7" font-size="10" class="q29-file">New</text><rect x="190" y="22" width="60" height="52" rx="6" fill="none" stroke="#22c55e" stroke-dasharray="4 3"/></svg>`,
+      q30: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="52" y="14" width="156" height="68" rx="6" fill="#0f172a" stroke="#334155"/><rect x="220" y="14" width="14" height="68" rx="7" fill="#1e293b"/><rect x="222" y="18" width="10" height="22" rx="5" fill="#22c55e" class="q30-thumb"/></svg>`,
+      q31: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="78" y="32" width="124" height="32" rx="6" fill="#22c55e" class="q31-word-bg"/><text x="140" y="53" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">WORD (2× Click)</text></svg>`,
+      q32: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><g class="q32-arrow"><path d="M204 54 C180 24, 112 24, 86 52" fill="none" stroke="#22c55e" stroke-width="5" stroke-linecap="round"/><polygon points="78,38 82,60 104,54" fill="#22c55e"/></g><text x="140" y="84" text-anchor="middle" fill="#86efac" font-size="11" font-weight="bold">Ctrl + Z</text></svg>`,
+      q33: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="52" y="24" width="176" height="48" rx="8" fill="#0f172a" stroke="#38bdf8"/><text x="140" y="54" text-anchor="middle" fill="#4ade80" font-size="18" font-weight="bold">the ✓</text><text x="140" y="54" text-anchor="middle" fill="#f87171" font-size="18" font-weight="bold" class="q33-typo">teh</text></svg>`,
+      q34: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="56" y="18" width="46" height="60" rx="4" fill="#1e293b" stroke="#64748b"/><text x="79" y="52" text-anchor="middle" fill="#94a3b8" font-size="9">Portrait</text><rect x="142" y="28" width="86" height="44" rx="4" fill="#14532d" stroke="#22c55e" stroke-width="2.5" class="q34-land"/><text x="185" y="54" text-anchor="middle" fill="#dcfce7" font-size="11" font-weight="bold">Landscape ✓</text></svg>`,
+      q35: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="34" y="18" width="212" height="60" rx="8" fill="#0f172a" stroke="#334155"/><line x1="100" y1="40" x2="180" y2="40" stroke="#22c55e" stroke-width="4" stroke-linecap="round" class="q35-line"/><line x1="115" y1="58" x2="165" y2="58" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" class="q35-line"/></svg>`,
+      q36: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="65" y="16" width="150" height="64" rx="6" fill="#0f172a" stroke="#64748b"/><line x1="115" y1="16" x2="115" y2="80" stroke="#64748b"/><line x1="165" y1="16" x2="165" y2="80" stroke="#64748b"/><line x1="65" y1="48" x2="215" y2="48" stroke="#64748b"/><rect x="116" y="49" width="48" height="30" fill="#22c55e" class="q36-cell"/><text x="140" y="68" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">CELL</text></svg>`,
+      q37: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="84" y="18" width="112" height="32" rx="6" fill="#1e293b" stroke="#38bdf8"/><rect x="104" y="42" width="72" height="36" rx="3" fill="#f8fafc" class="q37-sheet"/><text x="140" y="38" text-anchor="middle" fill="#bae6fd" font-size="10" font-weight="bold">Ctrl + P</text></svg>`,
+      q38: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="44" y="24" width="90" height="48" rx="6" fill="#1e293b" stroke="#64748b"/><rect x="118" y="30" width="84" height="36" rx="4" fill="#f8fafc" class="q38-paper"/><text x="160" y="52" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="bold">Hard Copy</text></svg>`,
+      q39: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="30" y="30" width="60" height="36" rx="5" fill="#0284c7"/><text x="60" y="52" text-anchor="middle" fill="#fff" font-size="10">Template</text><rect x="150" y="26" width="68" height="24" rx="4" fill="#14532d" stroke="#22c55e" class="q39-card-a"/><rect x="150" y="36" width="68" height="24" rx="4" fill="#14532d" stroke="#22c55e" class="q39-card-b"/><rect x="150" y="46" width="68" height="24" rx="4" fill="#14532d" stroke="#22c55e" class="q39-card-c"/></svg>`,
+      q40: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="52" y="16" width="176" height="64" rx="6" fill="#0f172a" stroke="#64748b"/><rect x="54" y="18" width="56" height="60" fill="#22c55e" class="q40-col"/><line x1="111" y1="16" x2="111" y2="80" stroke="#64748b"/><line x1="170" y1="16" x2="170" y2="80" stroke="#64748b"/><line x1="52" y1="48" x2="228" y2="48" stroke="#64748b"/></svg>`,
+      q41: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="64" y="32" width="124" height="48" rx="6" fill="#1e293b" stroke="#64748b"/><rect x="82" y="22" width="124" height="48" rx="6" fill="#0f172a" stroke="#22c55e" stroke-width="2" class="q41-top"/><text x="144" y="50" text-anchor="middle" fill="#86efac" font-size="12" font-weight="bold">Impress Deck</text></svg>`,
+      q42: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="36" y="16" width="208" height="64" rx="8" fill="#0f172a" stroke="#475569"/><rect x="36" y="16" width="208" height="20" rx="8" fill="#22c55e" class="q42-titlebar"/><text x="140" y="30" text-anchor="middle" fill="#052e16" font-size="10" font-weight="bold">Title Bar</text></svg>`,
+      q43: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="28" y="32" width="224" height="32" rx="8" fill="#1e293b" stroke="#475569"/><rect x="44" y="38" width="52" height="20" rx="4" fill="#0284c7" class="q43-btn"/><text x="70" y="52" text-anchor="middle" fill="#fff" font-size="9">New</text><rect x="114" y="38" width="52" height="20" rx="4" fill="#16a34a" class="q43-btn"/><text x="140" y="52" text-anchor="middle" fill="#fff" font-size="9">Open</text><rect x="184" y="38" width="52" height="20" rx="4" fill="#0ea5e9" class="q43-btn"/><text x="210" y="52" text-anchor="middle" fill="#fff" font-size="9">Save</text></svg>`,
+      q44: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><line x1="48" y1="48" x2="232" y2="48" stroke="#475569" stroke-width="4" stroke-linecap="round"/><circle cx="48" cy="48" r="9" fill="#22c55e" class="q44-playhead"/><text x="140" y="78" text-anchor="middle" fill="#86efac" font-size="10">Time → Visual Change</text></svg>`,
+      q45: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="52" y="18" width="176" height="60" rx="8" fill="#064e3b" stroke="#22c55e" stroke-width="2.5" class="q45-screen"/><text x="140" y="52" text-anchor="middle" fill="#dcfce7" font-size="13" font-weight="bold">F5 Full Screen ▶</text></svg>`,
+      q46: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="74" y="38" width="132" height="42" rx="6" fill="#1e293b" stroke="#38bdf8"/><path d="M74 38 L112 24 L206 38 Z" fill="#0284c7" class="q46-lid"/><text x="140" y="64" text-anchor="middle" fill="#bae6fd" font-size="11" font-weight="bold">Ctrl + O</text></svg>`,
+      q47: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="34" y="18" width="116" height="60" rx="6" fill="#0f172a" stroke="#475569"/><rect x="160" y="18" width="86" height="60" rx="6" fill="#1e293b" stroke="#22c55e"/><polygon points="203,32 208,43 220,44 211,52 214,64 203,57 192,64 195,52 186,44 198,43" fill="#facc15" class="q47-star"/></svg>`,
+      q48: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><ellipse cx="140" cy="48" rx="64" ry="30" fill="none" stroke="#22c55e" stroke-width="4" class="q48-oval"/></svg>`,
+      q49: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><text x="140" y="56" text-anchor="middle" fill="#38bdf8" stroke="#22c55e" stroke-width="1.2" font-size="28" font-weight="900" class="q49-art">FONTWORK</text></svg>`,
+      q50: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><circle cx="140" cy="52" r="32" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/><line x1="140" y1="52" x2="140" y2="26" stroke="#22c55e" stroke-width="3" stroke-linecap="round" class="q50-hand"/><circle cx="140" cy="52" r="4" fill="#fff"/></svg>`,
+      q51: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><path d="M140 12 L180 26 V52 C180 70 162 80 140 88 C118 80 100 70 100 52 V26 Z" fill="#064e3b" stroke="#22c55e" stroke-width="3" class="q51-glow"/><path d="M124 50 L135 61 L158 39" fill="none" stroke="#86efac" stroke-width="4" stroke-linecap="round"/></svg>`,
+      q52: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><g class="q52-note"><rect x="70" y="22" width="140" height="52" rx="8" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="140" y="46" text-anchor="middle" fill="#fca5a5" font-size="12" font-weight="bold">🔒 LOCKED</text><text x="140" y="64" text-anchor="middle" fill="#fecaca" font-size="10">Ransom Demand</text></g></svg>`,
+      q53: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><path d="M78 58 A86 86 0 0 1 202 58" fill="none" stroke="#f59e0b" stroke-width="4" class="q53-arc"/><path d="M104 70 A52 52 0 0 1 176 70" fill="none" stroke="#ef4444" stroke-width="4" class="q53-arc"/><circle cx="140" cy="80" r="5" fill="#fca5a5"/></svg>`,
+      q54: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><g class="q54-bug"><circle cx="86" cy="48" r="18" fill="#7f1d1d" stroke="#ef4444" stroke-width="2"/><text x="86" y="52" text-anchor="middle" fill="#fecaca" font-size="9" font-weight="bold">VIRUS</text></g><rect x="132" y="22" width="114" height="52" rx="8" fill="#0f172a" stroke="#22c55e"/><rect x="134" y="24" width="38" height="48" rx="6" fill="#22c55e" opacity="0.3" class="svg-antivirus-bar"/><text x="189" y="52" text-anchor="middle" fill="#86efac" font-size="10" font-weight="bold">CLEAN ✓</text></svg>`,
+      q55: () => `<svg viewBox="0 0 280 96" class="w-full max-w-sm h-24 mx-auto"><rect x="44" y="28" width="84" height="40" rx="8" fill="#1e293b" stroke="#ef4444"/><text x="86" y="52" text-anchor="middle" fill="#fca5a5" font-size="11">http://</text><rect x="152" y="28" width="84" height="40" rx="8" fill="#064e3b" stroke="#22c55e"/><text x="194" y="52" text-anchor="middle" fill="#86efac" font-size="11" font-weight="bold">https:// ✓</text><circle cx="222" cy="36" r="5" class="q55-dot"/></svg>`
+    };
+
+    function renderSceneSVG(sceneId) {
+      const builder = SCENE_BUILDERS[sceneId];
+      if (!builder) return "";
+      return builder();
+    }
+
+    // State
+    let activeChapter = "all";
+    let searchQuery = "";
+    let viewMode = "slide"; // "slide" | "list"
+    let currentIndex = 0;
+    const revealedIds = new Set();
+    let autoPlayTimer = null;
+
+    const chapterFiltersEl = document.getElementById("chapterFilters");
+    const workspaceEl = document.getElementById("workspace");
+    const slideNavEl = document.getElementById("slideNav");
+    const counterLabelEl = document.getElementById("counterLabel");
+    const progressBarEl = document.getElementById("progressBar");
+    const searchInputEl = document.getElementById("searchInput");
+    const viewModeBtn = document.getElementById("viewModeBtn");
+    const autoPlayBtn = document.getElementById("autoPlayBtn");
+
+    function getFilteredQuestions() {
+      return QUESTIONS.filter(item => {
+        const chMatch = activeChapter === "all" || item.ch === Number(activeChapter);
+        const q = searchQuery.trim().toLowerCase();
+        const textMatch = !q ||
+          item.q.toLowerCase().includes(q) ||
+          item.opts.some(o => o.toLowerCase().includes(q)) ||
+          item.exp.toLowerCase().includes(q);
+        return chMatch && textMatch;
+      });
+    }
+
+    function renderChapterFilters() {
+      const chapters = ["all", 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+      chapterFiltersEl.innerHTML = chapters.map(ch => {
+        const isActive = String(activeChapter) === String(ch);
+        const label = ch === "all" ? "બધા (55)" : `પ્રકરણ ${ch}`;
+        return `<button
+          type="button"
+          data-ch="${ch}"
+          class="ch-btn px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition cursor-pointer ${
+            isActive
+              ? "bg-sky-400 text-slate-950 shadow"
+              : "bg-slate-800/90 text-slate-300 hover:bg-slate-700 border border-slate-700"
+          }"
+        >${label}</button>`;
+      }).join("");
+
+      chapterFiltersEl.querySelectorAll(".ch-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeChapter = btn.dataset.ch;
+          currentIndex = 0;
+          renderChapterFilters();
+          renderWorkspace();
+        });
+      });
+    }
+
+    function renderQuestionCard(item, index, total) {
+      const isRevealed = revealedIds.has(item.id);
+      const labels = ["A", "B", "C", "D"];
+
+      return `
+        <article class="glass-panel rounded-2xl p-5 sm:p-7 shadow-2xl ${isRevealed ? "anim-active" : ""}" data-qid="${item.id}">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-500/15 text-sky-300 border border-sky-400/30">
+              ${item.chName}
+            </span>
+            <span class="text-xs font-semibold text-slate-400">
+              પ્રશ્ન #${item.id} (${index + 1} / ${total})
+            </span>
+          </div>
+
+          <h2 class="text-lg sm:text-xl font-extrabold text-white leading-snug mb-5">
+            ${item.id}. ${item.q}
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+            ${item.opts.map((opt, idx) => {
+              const isCorrect = idx === item.ans;
+              const highlightClass = isRevealed && isCorrect
+                ? "bg-emerald-500/20 border-emerald-400 text-emerald-200 font-extrabold ring-2 ring-emerald-400/40"
+                : "bg-slate-900/70 border-slate-700/80 text-slate-200";
+              return `
+                <div class="flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm sm:text-base transition ${highlightClass}">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold ${
+                      isRevealed && isCorrect ? "bg-emerald-400 text-slate-950" : "bg-slate-800 text-slate-300"
+                    }">${labels[idx]}</span>
+                    <span>${opt}</span>
+                  </div>
+                  ${isRevealed && isCorrect ? '<span class="text-emerald-400 font-extrabold text-lg">✓</span>' : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              data-toggle="${item.id}"
+              class="px-5 py-2.5 rounded-xl text-sm font-extrabold transition cursor-pointer ${
+                isRevealed
+                  ? "bg-emerald-500/20 text-emerald-300 border border-emerald-400/50 hover:bg-emerald-500/30"
+                  : "bg-gradient-to-r from-sky-400 to-emerald-400 text-slate-950 hover:brightness-110 shadow-lg shadow-sky-500/20"
+              }"
+            >
+              ${isRevealed ? "✓ જવાબ &amp; એનિમેશન છુપાવો" : "✨ Show Answer &amp; Animation"}
+            </button>
+
+            ${isRevealed ? `
+              <button
+                type="button"
+                data-replay="${item.id}"
+                class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 hover:bg-slate-700 border border-slate-600 text-sky-300 transition cursor-pointer"
+              >
+                ↻ Replay Animation
+              </button>
+            ` : ""}
+          </div>
+
+          ${isRevealed ? `
+            <div class="reveal-panel mt-5 rounded-2xl border border-emerald-400/35 bg-emerald-950/30 p-4 sm:p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <div class="text-sm sm:text-base font-extrabold text-emerald-300">
+                  સાચો જવાબ: ${labels[item.ans]}) ${item.opts[item.ans]} ✓
+                </div>
+                <span class="text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 font-bold">
+                  Unique Scene #${item.id}
+                </span>
+              </div>
+              <p class="text-sm text-slate-200 mb-3">${item.exp}</p>
+              <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3">
+                ${renderSceneSVG(item.scene)}
+                <p class="mt-2.5 text-center text-xs text-sky-200/90">
+                  <strong class="text-emerald-300">કેવી રીતે કામ કરે છે:</strong> ${item.how}
+                </p>
+              </div>
+            </div>
+          ` : ""}
+        </article>
+      `;
+    }
+
+    function renderWorkspace() {
+      const list = getFilteredQuestions();
+      if (!list.length) {
+        workspaceEl.innerHTML = `<div class="glass-panel rounded-2xl p-10 text-center text-slate-400">કોઈ પ્રશ્ન મળ્યો નથી.</div>`;
+        counterLabelEl.textContent = "0 / 0";
+        progressBarEl.style.width = "0%";
+        slideNavEl.classList.add("hidden");
+        return;
+      }
+
+      if (currentIndex >= list.length) currentIndex = 0;
+
+      if (viewMode === "slide") {
+        slideNavEl.classList.remove("hidden");
+        const item = list[currentIndex];
+        workspaceEl.innerHTML = renderQuestionCard(item, currentIndex, list.length);
+        counterLabelEl.textContent = `પ્રશ્ન ${currentIndex + 1} / ${list.length}`;
+        progressBarEl.style.width = `${((currentIndex + 1) / list.length) * 100}%`;
+        document.getElementById("prevBtn").disabled = currentIndex === 0;
+        document.getElementById("nextBtn").disabled = currentIndex === list.length - 1;
+      } else {
+        slideNavEl.classList.add("hidden");
+        workspaceEl.innerHTML = list.map((item, idx) => renderQuestionCard(item, idx, list.length)).join("");
+        counterLabelEl.textContent = `કુલ ${list.length} પ્રશ્નો`;
+        progressBarEl.style.width = "100%";
+      }
+
+      workspaceEl.querySelectorAll("[data-toggle]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qid = Number(btn.dataset.toggle);
+          if (revealedIds.has(qid)) revealedIds.delete(qid);
+          else revealedIds.add(qid);
+          renderWorkspace();
+        });
+      });
+
+      workspaceEl.querySelectorAll("[data-replay]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qid = Number(btn.dataset.replay);
+          const card = workspaceEl.querySelector(`[data-qid="${qid}"]`);
+          if (!card) return;
+          card.classList.remove("anim-active");
+          void card.offsetWidth;
+          card.classList.add("anim-active");
+        });
+      });
+    }
+
+    function stopAutoPlay() {
+      if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+      }
+      autoPlayBtn.textContent = "▶ Auto-Play";
+      autoPlayBtn.classList.remove("bg-amber-400", "text-slate-950");
+      autoPlayBtn.classList.add("bg-emerald-500", "text-slate-950");
+    }
+
+    function startAutoPlay() {
+      stopAutoPlay();
+      viewMode = "slide";
+      viewModeBtn.textContent = "મોડ: Slide";
+      autoPlayBtn.textContent = "⏸ Stop Auto-Play";
+      autoPlayBtn.classList.remove("bg-emerald-500");
+      autoPlayBtn.classList.add("bg-amber-400");
+
+      const list = getFilteredQuestions();
+      if (!list.length) return;
+      revealedIds.add(list[currentIndex].id);
+      renderWorkspace();
+
+      let step = 0;
+      autoPlayTimer = setInterval(() => {
+        const items = getFilteredQuestions();
+        if (!items.length) return stopAutoPlay();
+        const curr = items[currentIndex];
+        if (!revealedIds.has(curr.id)) {
+          revealedIds.add(curr.id);
+          renderWorkspace();
+        } else {
+          step++;
+          if (step % 1 === 0) {
+            if (currentIndex < items.length - 1) {
+              currentIndex++;
+              revealedIds.add(items[currentIndex].id);
+              renderWorkspace();
+            } else {
+              stopAutoPlay();
+            }
+          }
+        }
+      }, 3600);
+    }
+
+    // Events
+    searchInputEl.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      currentIndex = 0;
+      renderWorkspace();
+    });
+
+    viewModeBtn.addEventListener("click", () => {
+      stopAutoPlay();
+      viewMode = viewMode === "slide" ? "list" : "slide";
+      viewModeBtn.textContent = viewMode === "slide" ? "મોડ: Slide" : "મોડ: All List";
+      renderWorkspace();
+    });
+
+    autoPlayBtn.addEventListener("click", () => {
+      if (autoPlayTimer) stopAutoPlay();
+      else startAutoPlay();
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      stopAutoPlay();
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderWorkspace();
+      }
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      stopAutoPlay();
+      const list = getFilteredQuestions();
+      if (currentIndex < list.length - 1) {
+        currentIndex++;
+        renderWorkspace();
+      }
+    });
+
+    document.getElementById("revealAllChapterBtn").addEventListener("click", () => {
+      getFilteredQuestions().forEach(q => revealedIds.add(q.id));
+      renderWorkspace();
+    });
+
+    document.getElementById("hideAllBtn").addEventListener("click", () => {
+      stopAutoPlay();
+      revealedIds.clear();
+      renderWorkspace();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (document.activeElement === searchInputEl) return;
+      const list = getFilteredQuestions();
+      if (!list.length) return;
+
+      if (e.code === "Space") {
+        e.preventDefault();
+        const qid = list[currentIndex].id;
+        if (revealedIds.has(qid)) revealedIds.delete(qid);
+        else revealedIds.add(qid);
+        renderWorkspace();
+      } else if (e.code === "ArrowRight") {
+        stopAutoPlay();
+        if (viewMode === "slide" && currentIndex < list.length - 1) {
+          currentIndex++;
+          renderWorkspace();
+        }
+      } else if (e.code === "ArrowLeft") {
+        stopAutoPlay();
+        if (viewMode === "slide" && currentIndex > 0) {
+          currentIndex--;
+          renderWorkspace();
+        }
+      } else if (e.key.toLowerCase() === "a") {
+        if (autoPlayTimer) stopAutoPlay();
+        else startAutoPlay();
+      }
+    });
+
+    // Init
+    renderChapterFilters();
+    renderWorkspace();
+  </script>
+</body>
+</html>
